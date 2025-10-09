@@ -1,7 +1,7 @@
-﻿namespace ChatASP.Server.Controllers
+﻿namespace ChatASP.Server.Hubs
 {
-    using.Microsoft.AspNetCore.SignalR;
-    public class chatHub
+    using Microsoft.AspNetCore.SignalR;
+    public class ChatHub : Hub
     {
         public async Task SendMessage(string user, string message)
         {

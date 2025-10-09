@@ -1,4 +1,11 @@
+using ChatASP.Server.Data;
+using Microsoft.EntityFrameworkCore;
+using ChatASP.Server.Hubs;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<ChatDbContext>(options =>
+    options.UseInMemoryDatabase("ChatDb"));
 
 // Add services to the container.
 
