@@ -16,12 +16,11 @@ function RegisterPage({ onRegisterSuccess }) {
     };
 
     return (
-        <div>
+        <div className="RegisterDIv">
             <h2>Register</h2>
-            {error && <p style={{ color: 'red' }}>{error}</p>}
             <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
             <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
-            <button onClick={register}>Register</button>
+            <button className="RegisterButton" onClick={register}>Register</button>
         </div>
     );
 }

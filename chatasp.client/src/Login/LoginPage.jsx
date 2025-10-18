@@ -4,6 +4,7 @@ import axios from 'axios';
 //import AdminPanel from './AdminPanel';
 import RegisterPage from './RegisterPage';
 
+
 function LoginPage() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -29,7 +30,7 @@ function LoginPage() {
 
     if (!role) {
         return (
-            <div style={{ maxWidth: '300px', margin: 'auto' }}>
+            <div className="LoginDiv">
                 <h2>Login</h2>
                 {error && <p style={{ color: 'red' }}>{error}</p>}
                 <input
@@ -45,7 +46,7 @@ function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     style={{ width: '100%', marginBottom: '10px' }}
                 />
-                <button onClick={login} style={{ width: '100%' }}>Login</button>
+                <button onClick={login} clasNames="LoginButton">Login</button>
                 <p style={{ marginTop: '10px', textAlign: 'center' }}>
                     Don't have an account? <span style={{ color: 'blue', cursor: 'pointer' }} onClick={() => setShowRegister(true)}>Register</span>
                 </p>

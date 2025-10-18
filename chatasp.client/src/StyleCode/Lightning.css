@@ -1,5 +1,64 @@
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.mainpage-container {
+    width: 100%;
+    height: 100vh; 
+    position: relative;
+    overflow: hidden;
+}
+
 .lightning-container {
     width: 100%;
     height: 100%;
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+.loginContainer {
+    z-index: 1;
+    display: flex;
+    justify-content:center;
+    height:50%;
+    align-items:center;
+}
+
+.LoginDiv, .RegisterDiv {
+    background: rgba(0, 0, 0, 0.6);
+    text-align: center;
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    color: white;
+    width: 300px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.LoginButton,.RegisterButton {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 10px;
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.LoginButton:hover, .RegisterButton:hover {
+    background-color: #6366f1;
+}
+
+.LoginDiv input , .RegisterDiv input{
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 8px;
 }

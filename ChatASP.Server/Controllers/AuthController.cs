@@ -67,5 +67,5 @@
                
                 return Ok(new { token, role = "user" });
             }
-        }
+        } 
     }

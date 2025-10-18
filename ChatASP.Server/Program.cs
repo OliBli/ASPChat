@@ -18,7 +18,7 @@ var app = builder.Build();
 
 app.MapGet("/", () => "Chat server is running");
 
-app.MapHub<ChatHub>("/chatHub");
+app.MapHub<chatHub>("/chatHub");
 app.Run();
 
 
