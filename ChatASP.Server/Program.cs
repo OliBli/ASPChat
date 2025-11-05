@@ -7,8 +7,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ChatDbContext>(options =>
     options.UseInMemoryDatabase("ChatDb"));
 
-// Add services to the container.
-
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -19,7 +17,6 @@ var app = builder.Build();
 app.MapGet("/", () => "Chat server is running");
 
 app.MapHub<chatHub>("/chatHub");
-app.Run();
 
 
 app.UseDefaultFiles();

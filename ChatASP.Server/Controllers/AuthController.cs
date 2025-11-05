@@ -1,5 +1,4 @@
-﻿
-    using ChatASP.Server.Models;
+﻿    using ChatASP.Server.Models;
     using Microsoft.AspNetCore.Mvc;  
     using BCrypt.Net;
     using System.Linq;
@@ -33,7 +32,7 @@
                 var user = new User
                 {
                     Username = register.Username,
-                    Password = BCrypt.Net.BCrypt.HashPassword(register.Password),
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(register.Password),
                 };
 
                 

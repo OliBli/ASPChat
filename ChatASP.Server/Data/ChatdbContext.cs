@@ -1,4 +1,4 @@
-﻿using ChatASP.Server.Models; // for User
+﻿using ChatASP.Server.Models; 
 using Microsoft.EntityFrameworkCore;
 
 namespace ChatASP.Server.Data

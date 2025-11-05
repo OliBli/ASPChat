@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
-//import ChatApp from './ChatApp';
+import { useNavigate } from "react-router-dom";
+import StartPage from '../Start/StartPage';
 //import AdminPanel from './AdminPanel';
 import RegisterPage from './RegisterPage';
 
@@ -12,6 +13,7 @@ function LoginPage() {
     const [token, setToken] = useState(null);
     const [showRegister, setShowRegister] = useState(false);
     const [error, setError] = useState('');
+    const navigate = useNavigate();
 
     const login = async () => {
         try {
@@ -19,6 +21,12 @@ function LoginPage() {
             setRole(res.data.role);
             setToken(res.data.token);
             setError('');
+            if (res.data.role === 'admin') {
+                //navigate to admin panel
+            } else {
+                navigate("/Start");
+            }
+
         } catch (err) {
             setError(err.response?.data || 'Login failed');
         }
@@ -32,7 +40,6 @@ function LoginPage() {
         return (
             <div className="LoginDiv">
                 <h2>Login</h2>
-                {error && <p style={{ color: 'red' }}>{error}</p>}
                 <input
                     placeholder="Username"
                     value={username}
@@ -46,7 +53,7 @@ function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     style={{ width: '100%', marginBottom: '10px' }}
                 />
-                <button onClick={login} clasNames="LoginButton">Login</button>
+                <button onClick={login} className="LoginButton">Login</button>
                 <p style={{ marginTop: '10px', textAlign: 'center' }}>
                     Don't have an account? <span style={{ color: 'blue', cursor: 'pointer' }} onClick={() => setShowRegister(true)}>Register</span>
                 </p>
