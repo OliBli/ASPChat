@@ -5,12 +5,13 @@ using ChatASP.Server.Hubs;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ChatDbContext>(options =>
-    options.UseInMemoryDatabase("ChatDb"));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
 // Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddSignalR();
@@ -22,7 +23,7 @@ app.MapHub<chatHub>("/chatHub");
 app.Run();
 
 
-app.UseDefaultFiles();
+app.UseDefaultFiles(); 
 app.MapStaticAssets();
 
 // Configure the HTTP request pipeline.

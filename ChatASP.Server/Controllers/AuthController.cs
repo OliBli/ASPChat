@@ -1,10 +1,10 @@
 ﻿
     using ChatASP.Server.Models;
     using Microsoft.AspNetCore.Mvc;  
+    using ChatASP.Server.Models.DTO;
     using BCrypt.Net;
     using System.Linq;
-    using ChatASP.Server.Data;  
-    using ChatASP.Server.Models.DTO;      
+    using ChatASP.Server.Data;        
 
     namespace ChatASP.Server.Controllers
     {
@@ -33,7 +33,8 @@
                 var user = new User
                 {
                     Username = register.Username,
-                    Password = BCrypt.Net.BCrypt.HashPassword(register.Password),
+                    Email = register.Email,
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(register.Password),
                 };
 
                 
@@ -56,7 +57,7 @@
                     return Unauthorized("Invalid username or password");
 
                 
-                bool isPasswordValid =BCrypt.Net.BCrypt.Verify(login.Password, user.Password);
+                bool isPasswordValid =BCrypt.Net.BCrypt.Verify(login.Password, user.PasswordHash);
 
                 if (!isPasswordValid)
                     return Unauthorized("Invalid username or password");

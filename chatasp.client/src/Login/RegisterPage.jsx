@@ -4,6 +4,7 @@ import axios from 'axios';
 function RegisterPage({ onRegisterSuccess }) {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [email, setEmail] = useState('');
     const [error, setError] = useState('');
 
     const register = async () => {
@@ -19,6 +20,7 @@ function RegisterPage({ onRegisterSuccess }) {
         <div className="RegisterDiv">
             <h2>Register</h2>
             <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
+            <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
             <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
             <button className="RegisterButton" onClick={register}>Register</button>
         </div>
